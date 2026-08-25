@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #fcfbf9;
+    --bg-surface: #f6f4ee;
+    --bg-surface-elevated: #ffffff;
+    --text-primary: #121614;
+    --text-secondary: #4a524c;
+    --text-muted: #78827a;
+    --border-editorial: #e5e2d9;
+    --border-subtle: #eeece4;
+    --accent-forest: #224330;
+    --accent-leaf: #315e44;
+    --accent-sage: #8ea391;
+    --accent-sky: #416b8c;
+    --accent-sand: #d8cbb5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-forest);
+    color: var(--bg-page);
+  }
+}
+
+/* Editorial Serif & Typography Tokens */
+.font-editorial {
+  font-family: "Playfair Display", "Didot", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.editorial-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-editorial) 0%, var(--border-subtle) 100%);
+}
+
+.editorial-number {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
