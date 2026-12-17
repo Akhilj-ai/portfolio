@@ -15,7 +15,7 @@ export default function ArtworkProvenancePage() {
           <p className="editorial-number">ARTWORK PROVENANCE</p>
           <h1 className="font-editorial text-4xl sm:text-6xl">Marvel assets and publication note</h1>
           <p className="max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            The hero poster is an AI-assisted composite; Miss Minutes combines a user-supplied reference face with custom vector limbs. Background images and the closing illustration were supplied by Akhil. Marvel assets and their sources are identified below.
+            The hero poster is an AI-assisted composite; Miss Minutes combines a user-supplied reference face with custom vector limbs. Background images were supplied by Akhil. Marvel assets and their sources are identified below.
           </p>
         </header>
         <section className="space-y-4">
@@ -27,8 +27,8 @@ export default function ArtworkProvenancePage() {
         </section>
         <section className="space-y-4">
           <p className="editorial-number">SUPPLIED ARTWORK & MISS MINUTES</p>
-          <h2 className="font-editorial text-2xl">Backgrounds, closing illustration and character</h2>
-          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">The background images, closing Loki illustration, and Miss Minutes reference were supplied by Akhil; their original sources and reuse rights have not been independently verified. The Miss Minutes poses use custom vector limbs around the supplied clock face.</p>
+          <h2 className="font-editorial text-2xl">Backgrounds and character</h2>
+          <p className="text-sm leading-relaxed text-[var(--text-secondary)]">The background images and Miss Minutes reference were supplied by Akhil; their original sources and reuse rights have not been independently verified. The Miss Minutes poses use custom vector limbs around the supplied clock face.</p>
         </section>
         <section className="space-y-4">
           <p className="editorial-number">AVENGERS INITIAL</p>

@@ -72,9 +72,8 @@ function MissMinutes({ holding = false }: { holding?: boolean }) {
 }
 
 function ThroneScene() {
-  return <section className="throne-section" aria-label="Loki's journey through time">
+  return <section className="throne-section" aria-label="The story continues">
     <div className="throne-heading"><span className="eyebrow"><span className="eyebrow-dot" />THE STORY CONTINUES</span><h2><span className="quote-intro">I can</span> <span className="quote-rewrite">rewrite</span> <span className="quote-ending">the story</span> <svg className="loki-helmet" viewBox="0 0 100 90" aria-hidden="true"><path d="M34 56 C25 49 16 34 12 5 C27 15 31 35 39 48 M66 56 C75 49 84 34 88 5 C73 15 69 35 61 48 M33 55 Q50 43 67 55 L72 73 L64 78 L59 66 L50 78 L41 66 L36 78 L28 73Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round"/></svg></h2><p>because i&apos;m God!</p></div>
-    <div className="throne-art"><Image src="/images/loki-ascent-illustration.jpg" alt="Illustration of Loki moving through a golden, windswept scene" fill sizes="(max-width: 700px) 100vw, 1100px" /></div>
   </section>;
 }
 
@@ -104,6 +103,7 @@ export function LokiPortfolio() {
   const [sending, setSending] = useState(false);
   const [contactError, setContactError] = useState("");
   const [form, setForm] = useState({ name: "", email: "", topic: "RAG & Knowledge Retrieval", message: "" });
+  const emailFallback = `mailto:${site.email}?subject=${encodeURIComponent(`Portfolio inquiry: ${form.topic}`)}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\nFocus: ${form.topic}\n\n${form.message}`)}`;
   const selected = projectNodes[activeProject];
   const submitContact = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -179,7 +179,7 @@ export function LokiPortfolio() {
     </motion.section>
 
     <section id="contact" className="contact-section"><div className="contact-glow" aria-hidden="true" /><div className="contact-copy"><span className="eyebrow"><span className="eyebrow-dot" />04 / WRITE THE NEXT CHAPTER</span><h2>Have a problem worth solving?</h2><p>I&apos;m open to full-time engineering roles, AI product consulting, and custom RAG development.</p><a href={`mailto:${site.email}`} className="contact-email"><Mail size={17} />{site.email}</a><div className="contact-socials"><a href={site.github} target="_blank" rel="noreferrer"><Github size={17} />GitHub</a><a href={site.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} />LinkedIn</a></div></div>
-      <form className="contact-form" onSubmit={submitContact}><div className="form-heading"><span>TRANSMISSION FORM</span><small>HUMAN TO HUMAN</small></div><label>Your name<input value={form.name} required maxLength={100} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Who is writing?" /></label><label>Email address<input type="email" value={form.email} required maxLength={254} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@company.com" /></label><label>Timeline<select value={form.topic} onChange={(event) => setForm({ ...form, topic: event.target.value })}><option>RAG & Knowledge Retrieval</option><option>Enterprise AI Chatbot</option><option>Predictive Machine Learning</option><option>Power BI & Analytics</option><option>Full-Time Engineering Role</option></select></label><label>What should we solve?<textarea value={form.message} required maxLength={5000} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder="Describe the future you want to build..." rows={4} /></label><button type="submit" disabled={sending} className="button button-primary">{sending ? "Sending…" : "Send transmission"} <Send size={15} /></button>{sent && <p className="form-sent" role="status"><Check size={14} />Message sent. Thank you!</p>}{contactError && <p className="form-sent" role="alert">{contactError} <a href={`mailto:${site.email}`}>{site.email}</a></p>}</form>
+      <form className="contact-form" onSubmit={submitContact}><div className="form-heading"><span>TRANSMISSION FORM</span><small>HUMAN TO HUMAN</small></div><label>Your name<input value={form.name} required maxLength={100} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Who is writing?" /></label><label>Email address<input type="email" value={form.email} required maxLength={254} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@company.com" /></label><label>Timeline<select value={form.topic} onChange={(event) => setForm({ ...form, topic: event.target.value })}><option>RAG & Knowledge Retrieval</option><option>Enterprise AI Chatbot</option><option>Predictive Machine Learning</option><option>Power BI & Analytics</option><option>Full-Time Engineering Role</option></select></label><label>What should we solve?<textarea value={form.message} required maxLength={5000} onChange={(event) => setForm({ ...form, message: event.target.value })} placeholder="Describe the future you want to build..." rows={4} /></label><button type="submit" disabled={sending} className="button button-primary">{sending ? "Sending…" : "Send transmission"} <Send size={15} /></button>{sent && <p className="form-sent" role="status"><Check size={14} />Message sent. Thank you!</p>}{contactError && <p className="form-sent" role="alert">{contactError} <a href={emailFallback}>Open your email app</a></p>}</form>
     </section>
 
     <ThroneScene />
