@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Akhil Dondapati — AI/ML Engineer & Data Analyst",
-  description: "A calm, nature-inspired personal portfolio of Akhil Dondapati. AI applications, RAG systems, predictive models, and data products built for real-world use.",
+  title: "Akhil Dondapati — God of Stories | AI/ML Engineer",
+  description: "The timelines of Akhil Dondapati: grounded AI systems, predictive models, RAG applications, and business data products.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -16,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="bg-[#fbfbf8] text-[#18261e] antialiased selection:bg-[#cbd5c0] selection:text-[#18261e]">
+      <body className="antialiased">
         {children}
       </body>
     </html>

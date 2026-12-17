@@ -3,7 +3,7 @@ export const site = {
   monogram: "AD",
   name: "Akhil Dondapati",
   role: "AI/ML Engineer & Data Analyst",
-  location: "India",
+  location: "Andhra Pradesh, India",
   primaryStatement: "“I build AI that solves real business problems.”",
   editorialIntro:
     "Akhil Dondapati is an AI/ML engineer and data analyst focused on building practical AI systems, RAG applications, predictive models, and business-oriented data products.",
@@ -11,7 +11,7 @@ export const site = {
     "Akhil Dondapati is an AI/ML engineer and data analyst focused on building practical AI systems, RAG applications, predictive models, and business-oriented data products.",
   aboutText:
     "Akhil Dondapati is an AI/ML engineer and data analyst focused on building practical AI systems, RAG applications, predictive models, and business-oriented data products.",
-  email: "dondapatisri5@gmail.com",
+  email: "akhildondapati7@gmail.com",
   github: "https://github.com/Akhilj-ai",
   linkedin: "https://www.linkedin.com/in/venkata-sai-akhil-dondapati-55a318284/",
 };
@@ -62,7 +62,7 @@ export const featuredWork01 = {
     "Verifiable context retrieval with explicit source citation footnotes, reducing ungrounded answers while running entirely on open local weights.",
   disclaimer:
     "Educational RAG prototype. Not a replacement for professional medical advice.",
-  githubUrl: "https://github.com/Akhilj-ai",
+  githubUrl: "https://github.com/Akhilj-ai/RAG_Based_MAternal_Support_Chat-Bot-",
   caseStudyHref: "/products/maternal-care",
 };
 
@@ -100,7 +100,7 @@ export const featuredWork02 = {
     "Automates line-item matching across purchase orders and invoices, flags price/quantity drifts, and produces structured general-ledger posting summaries.",
   deterministicNote:
     "Financial calculations remain 100% deterministic; AI is used exclusively for natural-language explanation and audit summarization.",
-  githubUrl: "https://github.com/Akhilj-ai",
+  githubUrl: "https://github.com/Akhilj-ai/supervity.ass",
   caseStudyHref: "/products/vendor-reconciliation",
 };
 
@@ -113,7 +113,7 @@ export const secondaryProjects = [
     description:
       "Supervised classification pipeline identifying at-risk customer accounts through behavioral telemetry, contract duration, and feature importance analysis.",
     tools: ["Python", "Scikit-Learn", "Pandas", "XGBoost", "SHAP"],
-    githubUrl: "https://github.com/Akhilj-ai",
+    githubUrl: "https://github.com/Akhilj-ai/Customer_Churn_Prediction",
   },
   {
     number: "04",
@@ -122,7 +122,7 @@ export const secondaryProjects = [
     description:
       "Multi-period time-series model incorporating seasonal trend decomposition and lag features for inventory demand planning.",
     tools: ["Python", "Time Series", "Pandas", "NumPy", "Matplotlib"],
-    githubUrl: "https://github.com/Akhilj-ai",
+    githubUrl: "https://github.com/Akhilj-ai/Sales-Forecasting",
   },
   {
     number: "05",
@@ -131,7 +131,7 @@ export const secondaryProjects = [
     description:
       "Risk assessment classifier utilizing SMOTE class balancing and decision threshold tuning to evaluate applicant creditworthiness.",
     tools: ["Python", "Scikit-Learn", "SMOTE", "Random Forest"],
-    githubUrl: "https://github.com/Akhilj-ai",
+    githubUrl: "https://github.com/Akhilj-ai/loan-approval-prediction",
   },
   {
     number: "06",
@@ -280,14 +280,6 @@ export const skillGroups = [
 // 7. EXPERIENCE (Clean Timeline)
 export const experience = [
   {
-    company: "AvaIntern",
-    role: "Data Analytics Intern",
-    period: "2026 — Present",
-    details:
-      "Developing Python data processing scripts and Power BI executive reporting dashboards for operational KPI tracking.",
-    tags: ["Python", "Power BI", "Data Analytics"],
-  },
-  {
     company: "Data Valley",
     role: "Data Visualization Intern",
     period: "2026",
@@ -380,6 +372,7 @@ export const skillCategories = skillGroups.map((g) => ({
 }));
 
 export const certifications = [
+  { name: "Data Analytics Job Simulation", issuer: "Deloitte Australia / Forage", score: "Completed" },
   { name: "Joy of Computing using Python", issuer: "IIT Madras", score: "Certified (67%)" },
   { name: "Power BI Master Certification", issuer: "Intellipaat", score: "Master Credential" },
   { name: "Fundamentals of Python", issuer: "Infosys Springboard", score: "Certified" },
