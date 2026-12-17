@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import {
   ArrowDown, ArrowUpRight, BookOpen, BrainCircuit, Check, ChevronRight,
   CircleDot, Github, GraduationCap, Linkedin, Mail, Menu, Orbit, Send,
@@ -79,18 +79,28 @@ function ThroneScene() {
 
 function TimeDoor() {
   const reducedMotion = useReducedMotion();
+  const [isOpen, setIsOpen] = useState(false);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const hasInteracted = useRef(false);
+  useEffect(() => {
+    if (hasInteracted.current) (isOpen ? closeButton : openButton).current?.focus({ preventScroll: true });
+  }, [isOpen]);
   return (
     <div className="time-door" aria-label="Animated Time Variance Authority time-door">
       <div className="door-aura" />
       <motion.div className="door-rune door-rune-one" animate={reducedMotion ? undefined : { rotate: 360 }} transition={{ duration: 32, repeat: Infinity, ease: "linear" }} />
       <motion.div className="door-rune door-rune-two" animate={reducedMotion ? undefined : { rotate: -360 }} transition={{ duration: 23, repeat: Infinity, ease: "linear" }} />
       <div className="door-arch">
-        <motion.div className="door-panel door-panel-left" initial={{ x: 0 }} animate={reducedMotion ? undefined : { x: "-86%" }} transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: 0.25 }} />
-        <motion.div className="door-panel door-panel-right" initial={{ x: 0 }} animate={reducedMotion ? undefined : { x: "86%" }} transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: 0.25 }} />
-        <div className="door-art"><Image src="/images/akhil-god-of-stories-poster-v5.png" alt="Akhil Dondapati in a cinematic God of Stories poster" fill priority sizes="(max-width: 900px) 88vw, 42vw" className="object-cover object-[center_20%]" /><div className="door-art-shade" /></div>
+        <motion.div aria-hidden="true" className="door-panel door-panel-left" initial={false} animate={{ x: isOpen ? "-100%" : "0%" }} transition={{ duration: reducedMotion ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }} />
+        <motion.div aria-hidden="true" className="door-panel door-panel-right" initial={false} animate={{ x: isOpen ? "100%" : "0%" }} transition={{ duration: reducedMotion ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }} />
+        <div id="tva-portrait" className="door-art" aria-hidden={!isOpen}><Image src="/images/akhil-god-of-stories-poster-v5.png" alt="Akhil Dondapati in a cinematic God of Stories poster" fill priority sizes="(max-width: 900px) 88vw, 42vw" className="object-cover object-[center_20%]" /><div className="door-art-shade" />{isOpen && <button ref={closeButton} type="button" className="door-photo-toggle" aria-label="Close the TVA door" onClick={() => setIsOpen(false)} />}</div>
+        {!isOpen && <button ref={openButton} type="button" className="door-open-control" aria-expanded={false} aria-controls="tva-portrait" onClick={() => { hasInteracted.current = true; setIsOpen(true); }}>
+          Open the TVA door <ChevronRight size={15} aria-hidden="true" />
+        </button>}
         <div className="door-sill">TVA / TEMPORAL ACCESS / 2026</div>
       </div>
-      <div className="door-caption"><span className="status-pulse" /><span>Timeline entrance active</span></div>
+      <div className="door-caption" aria-live="polite"><span className="status-pulse" /><span>{isOpen ? "Timeline entrance open" : "Timeline entrance ready"}</span></div>
     </div>
   );
 }
@@ -154,7 +164,13 @@ export function LokiPortfolio() {
           <svg className="tree-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="treeGlow" x1="0" x2="1"><stop offset="0" stopColor="#2ee58e" stopOpacity=".2" /><stop offset=".5" stopColor="#a8ffb9" /><stop offset="1" stopColor="#d7b75b" stopOpacity=".5" /></linearGradient></defs><path d="M500 580 C500 500, 500 490, 500 410 C500 355, 340 350, 340 300 M500 410 C500 355, 630 350, 630 290 M500 410 C500 350, 500 290, 500 240 M340 300 C320 250, 200 245, 200 180 M500 240 C475 190, 450 170, 450 135 M630 290 C680 230, 700 220, 700 165 M700 165 C760 125, 820 100, 820 70" /></svg>
           {projectNodes.map((project, index) => { const [left, top] = nodePositions[index]; return <button key={project.id} role="tab" type="button" aria-selected={activeProject === index} className={`tree-node ${activeProject === index ? "is-active" : ""}`} style={{ left: `${left}%`, top: `${top}%`, "--node-color": project.accent } as React.CSSProperties} onClick={() => setActiveProject(index)}><span className="node-core" /><span className="node-number">{project.number}</span><span className="node-title">{project.title}</span></button>; })}
         </div>
-        <div className="tree-mobile-list">{projectNodes.map((project, index) => <button type="button" key={project.id} onClick={() => setActiveProject(index)} className={activeProject === index ? "is-active" : ""}><span>{project.number}</span>{project.title}</button>)}</div>
+        <div className="tree-mobile-list" role="group" aria-label="Project timelines">
+          <svg className="tree-mobile-lines" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="treeMobileGlow" x1="0" x2="1"><stop offset="0" stopColor="#2ee58e" stopOpacity=".35" /><stop offset=".5" stopColor="#a8ffb9" /><stop offset="1" stopColor="#d7b75b" stopOpacity=".65" /></linearGradient></defs>
+            <path d="M180 560 C180 460 180 350 180 265 C180 180 180 100 180 25 M180 485 C180 460 140 520 75 520 M180 415 C180 390 220 440 285 440 M180 340 C180 315 140 360 75 360 M180 260 C180 235 220 280 285 280 M180 180 C180 155 140 200 75 200 M180 100 C180 75 220 120 285 120 M180 42 C180 18 140 40 75 40" />
+          </svg>
+          {projectNodes.map((project, index) => <button type="button" key={project.id} aria-pressed={activeProject === index} onClick={() => setActiveProject(index)} className={activeProject === index ? "is-active" : ""} style={{ "--node-color": project.accent } as React.CSSProperties}><span className="mobile-node-core" aria-hidden="true" /><span className="mobile-node-label"><span className="mobile-node-number">{project.number}</span><span className="mobile-node-title">{project.title}</span></span></button>)}
+        </div>
       </motion.div>
       <AnimatePresence mode="wait"><motion.article key={selected.id} className="selected-project" initial={reducedMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? undefined : { opacity: 0, y: -12 }} transition={{ duration: .35 }}>
         <div className="project-rune"><Orbit size={31} /></div><div className="project-summary"><span className="eyebrow"><span className="eyebrow-dot" />{selected.number} / {selected.category}</span><h3>{selected.title}</h3><p>{selected.description}</p><div className="project-tags">{selected.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>{selected.href && <Link href={selected.href} className="inline-link">Open full case study <ArrowUpRight size={15} /></Link>}{selected.githubUrl && <a href={selected.githubUrl} className="inline-link project-source" target="_blank" rel="noreferrer">View on GitHub <ArrowUpRight size={15} /></a>}</div>

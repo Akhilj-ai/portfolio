@@ -25,6 +25,9 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# Local copies of artwork removed from the public site
+/asset-backups/
+
 # vercel
 .vercel
 
