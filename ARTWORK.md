@@ -4,7 +4,7 @@ This portfolio uses an AI-assisted identity-preserving poster composite, a user-
 
 ## Supplied backgrounds
 
-- Files: `public/images/timeline-*.jpg`. The closing illustration `public/images/loki-ascent-illustration.jpg` is retained but no longer displayed.
+- Files: `public/images/timeline-*.jpg`. The unused closing illustration is retained locally in `asset-backups/` and is no longer displayed.
 - Source: user-supplied images. Original creators, sources, and usage rights have not been independently verified. Visible credits and watermarks are retained.
 
 ## Miss Minutes
