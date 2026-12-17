@@ -43,7 +43,7 @@
 .github-project-grid p { color:#b4c0b5; line-height:1.6; font-size:.86rem; }
 .github-project-grid a { display:inline-flex; align-items:center; gap:5px; color:var(--emerald-light); font:.65rem "Courier New",monospace; text-transform:uppercase; }
 @media (max-width:620px) { .github-project-grid { grid-template-columns:1fr; } }
-.throne-section { position:relative; overflow:hidden; padding:100px 20px 0; text-align:center; background:radial-gradient(ellipse at 50% 50%,#103520,#030905 65%); }
+.throne-section { position:relative; overflow:hidden; padding:100px 20px; text-align:center; background:radial-gradient(ellipse at 50% 50%,#103520,#030905 65%); }
 .throne-heading { position:relative; z-index:2; }
 .throne-heading .eyebrow { justify-content:center; }
 .throne-heading h2 { margin:24px auto 18px; color:#e5d19c; font-family:"Bodoni 72",Didot,"Times New Roman",serif; font-weight:400; line-height:.93; }
@@ -53,8 +53,6 @@
 .quote-ending { display:inline-block; font-size:clamp(2.2rem,5.3vw,4.2rem); letter-spacing:.07em; font-variant:small-caps; }
 .throne-heading p { color:#adbfaf; font:small-caps 1rem Georgia,serif; letter-spacing:.12em; }
 .loki-helmet { display:inline-block; width:clamp(40px,5vw,65px); height:auto; vertical-align:middle; color:var(--gold); margin-left:.1em; }
-.throne-art { position:relative; width:min(100%,1100px); aspect-ratio:16/9; margin:45px auto 0; mask-image:linear-gradient(transparent,#000 7%,#000 90%,transparent); }
-.throne-art > img { object-fit:cover; filter:brightness(.65) saturate(.72) hue-rotate(8deg); }
 .stair-walker { position:absolute; left:48%; z-index:2; width:5%; filter:drop-shadow(0 0 8px #62ff91); transform:translate(-50%,-100%); }
 .stair-walker svg { display:block; width:100%; }
 
@@ -64,8 +62,6 @@
 .origin-section { background:linear-gradient(rgba(3,10,6,.94),rgba(3,10,6,.97)),url('/images/timeline-emerald-light.jpg') center/cover no-repeat; }
 .craft-section { background:linear-gradient(rgba(3,10,6,.94),rgba(3,10,6,.97)),url('/images/timeline-gold-energy.jpg') center/cover no-repeat; }
 .contact-section { background:linear-gradient(100deg,rgba(3,16,9,.94),rgba(3,10,8,.94)),url('/images/timeline-blue-energy.jpg') center/cover no-repeat; }
-.throne-section { background:linear-gradient(rgba(3,10,6,.83),rgba(3,10,6,.94)),url('/images/timeline-throne.jpg') center top/cover no-repeat; }
-.throne-art > img { filter:brightness(.88) saturate(.9); object-position:center 60%; }
 
 .tree-console { position:relative; margin-top:160px; }
 .tree-heading small { margin-right:160px; }

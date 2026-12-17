@@ -1,10 +1,10 @@
 # Artwork provenance and publishing note
 
-This portfolio uses an AI-assisted identity-preserving poster composite, an original vector depiction of Miss Minutes, and user-supplied background images and closing illustration.
+This portfolio uses an AI-assisted identity-preserving poster composite, a user-supplied Miss Minutes face with custom vector limbs, and user-supplied background images.
 
-## Supplied backgrounds and closing illustration
+## Supplied backgrounds
 
-- Files: `public/images/timeline-*.jpg` and `public/images/loki-ascent-illustration.jpg`.
+- Files: `public/images/timeline-*.jpg`. The closing illustration `public/images/loki-ascent-illustration.jpg` is retained but no longer displayed.
 - Source: user-supplied images. Original creators, sources, and usage rights have not been independently verified. Visible credits and watermarks are retained.
 
 ## Miss Minutes
